@@ -1,0 +1,79 @@
+{
+    "error": {
+        "description": "拦截报错配置",
+        "type": "object",
+        "hint": "全局拦截报错消息",
+        "items": {
+            "keywords": {
+                "description": "检测报错所用关键词",
+                "hint": "Bot发的消息中，包含列表中任一关键字时，消息将被拦截",
+                "type": "list",
+                "default": [
+                    "请求失败",
+                    "出现异常",
+                    "响应错误:",
+                    "BadRequestError"
+                ]
+            },
+            "mode": {
+                "description": "报错处理模式",
+                "hint": "block: 拦截报错;  forward: 转发报错给管理员;  ignore: 不处理",
+                "type": "string",
+                "options": [
+                    "block",
+                    "forward",
+                    "ignore"
+                ],
+                "default": "block"
+            }
+        }
+    },
+    "only_llm_result": {
+        "description": "只处理LLM结果",
+        "type": "bool",
+        "hint": "只处理 LLM 返回的消息（报错拦截不受此影响）。建议打开",
+        "default": true
+    },
+    "parse_at": {
+        "description": "解析假艾特",
+        "type": "bool",
+        "hint": "将消息中的假艾特转换成真艾特，支持: @QQ号 @昵称 [at:QQ号] [at:昵称]，匹配文本中所有位置",
+        "default": true
+    },
+    "clean": {
+        "description": "文本清理配置",
+        "type": "object",
+        "hint": "清理 LLM 输出中的多余标记和符号",
+        "items": {
+            "text_threshold": {
+                "description": "文本清理长度阈值",
+                "hint": "多少个字符以下时执行文本清理，可以防止对长文本误清理，设为 0 则不执行文本清理",
+                "type": "int",
+                "slider": {
+                    "min": 0,
+                    "max": 1000,
+                    "step": 50
+                },
+                "default": 0
+            },
+            "cleanup_pattern": {
+                "description": "清理正则表达式",
+                "hint": "匹配到的内容会被删除。默认清理: 中括号内容[...] / 半全角小括号内容(...) / 情绪标签&&...&& / 特殊符号#%~",
+                "type": "string",
+                "default": "\\[.*?\\]|[（(].*?[）)]|&&.*?&&|[#%~]"
+            },
+            "cleanup_emoji": {
+                "description": "清理emoji",
+                "hint": "清理文本中的emoji表情符号",
+                "type": "bool",
+                "default": true
+            }
+        }
+    },
+    "smart_reply": {
+        "description": "智能引用（实验性）",
+        "hint": "（仅aiocqhttp平台）当bot要回复的消息被其他消息顶上去时，自动引用原消息。若框架已开启「引用回复」则本功能自动让步，无需手动关闭",
+        "type": "bool",
+        "default": true
+    }
+}
