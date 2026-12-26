@@ -1,7 +1,7 @@
 name: astrbot_plugin_duckput # 这是你的插件的唯一识别名。
 display_name: 输出优化鸭鸭魔改版
 desc: 输出增强的魔改版，轻耦合低压力，主要用于报错拦截和解析假艾特，也可以文本清洗。基于 Zhalslar/astrbot_plugin_outputpro v1.0.9 重构
-help: 报错拦截(block/forward) | 假艾特转真艾特 | 正则文本清洗 | 智能引用(实验性)
-version: v1.0
+help: 报错拦截(block/forward) | 假艾特转真艾特 | 多规则文本清洗(代码块保护) | 智能分段接管 | 智能引用(实验性)
+version: v2.0.0
 author: Luna-channel
 repo: https://github.com/Luna-channel/astrbot_plugin_duckput
